@@ -2,6 +2,7 @@
 #define _BOARD_CONFIG_H_
 
 #include <driver/gpio.h>
+#include <driver/uart.h>
 
 #define AUDIO_INPUT_SAMPLE_RATE  16000
 #define AUDIO_OUTPUT_SAMPLE_RATE 24000
@@ -285,5 +286,16 @@
 
 // A MCP Test: Control a lamp
 #define LAMP_GPIO GPIO_NUM_18
+
+// NMEA GPS (9600 8N1): connect module TX to this GPIO (RX). Set to GPIO_NUM_NC to disable GPS UI task.
+#define GPS_UART_NUM UART_NUM_1
+#define GPS_UART_BAUD 9600
+#define GPS_UART_RX_PIN GPIO_NUM_17
+
+// 高德逆地理 Web Key（勿提交到公开仓库）；留空则不做 regeo / 路况播报
+#define AMAP_WEB_API_KEY "a43ebcfba3176f142058d2a094201744"
+
+// 联网且 OTA/激活流程完成后（Application::HandleActivationDoneEvent），在主循环里自动调用的 MCP 工具名（须已注册且无未默认的必填参数）。注释掉本行则不调用。
+// #define BOARD_AUTO_INVOKE_MCP_TOOL "self.get_device_status"
 
 #endif // _BOARD_CONFIG_H_

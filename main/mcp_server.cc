@@ -558,3 +558,19 @@ void McpServer::DoToolCall(int id, const std::string& tool_name, const cJSON* to
         }
     });
 }
+
+std::string McpServer::InvokeTool(const std::string& tool_name) {
+    auto tool_iter = std::find_if(tools_.begin(), tools_.end(),
+                                  [&tool_name](const McpTool* tool) { return tool->name() == tool_name; });
+    if (tool_iter == tools_.end()) {
+        ESP_LOGW(TAG, "InvokeTool: unknown tool: %s", tool_name.c_str());
+        return {};
+    }
+    PropertyList arguments = (*tool_iter)->properties();
+    try {
+        return (*tool_iter)->Call(arguments);
+    } catch (const std::exception& e) {
+        ESP_LOGE(TAG, "InvokeTool: %s", e.what());
+        return {};
+    }
+}

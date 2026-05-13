@@ -8,9 +8,10 @@
 #include "mcp_server.h"
 #include "lamp_controller.h"
 #include "led/single_led.h"
+#include "compact_wifi_lcd_gps.h"
 
-#include <esp_log.h>
-#include <driver/i2c_master.h>
+#include <string>
+
 #include <esp_lcd_panel_vendor.h>
 #include <esp_lcd_panel_io.h>
 #include <esp_lcd_panel_ops.h>
@@ -148,7 +149,8 @@ public:
         if (DISPLAY_BACKLIGHT_PIN != GPIO_NUM_NC) {
             GetBacklight()->RestoreBrightness();
         }
-        
+
+        CompactWifiLcdGpsStart(display_);
     }
 
     virtual Led* GetLed() override {
@@ -177,6 +179,16 @@ public:
             return &backlight;
         }
         return nullptr;
+    }
+
+    void OnActivationCompleted() override {
+#ifdef BOARD_AUTO_INVOKE_MCP_TOOL
+        Application::GetInstance().Schedule([]() {
+            std::string r = McpServer::GetInstance().InvokeTool(BOARD_AUTO_INVOKE_MCP_TOOL);
+            ESP_LOGI(TAG, "Auto MCP after activation [%s]: %s", BOARD_AUTO_INVOKE_MCP_TOOL,
+                     r.empty() ? "(empty)" : r.c_str());
+        });
+#endif
     }
 };
 

@@ -326,6 +326,9 @@ public:
     void ParseMessage(const cJSON* json);
     void ParseMessage(const std::string& message);
 
+    /** Run a registered tool by name (same logic as MCP tools/call). Uses the tool's default PropertyList. Returns JSON result text, or empty on unknown tool / exception. Prefer Application::Schedule for UI-related tools. */
+    std::string InvokeTool(const std::string& tool_name);
+
 private:
     McpServer();
     ~McpServer();

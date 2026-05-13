@@ -816,6 +816,16 @@ else()
         ${CMAKE_CURRENT_SOURCE_DIR}/boards/${BOARD_TYPE}/*.c
     )
 endif()
+# file(GLOB) is fixed at configure time; ensure GPS helper is listed for this board.
+set(_BREAD_COMPACT_WIFI_LCD_GPS "${CMAKE_CURRENT_SOURCE_DIR}/boards/bread-compact-wifi-lcd/compact_wifi_lcd_gps.cc")
+set(_BREAD_COMPACT_WIFI_LCD_GPS_AMAP "${CMAKE_CURRENT_SOURCE_DIR}/boards/bread-compact-wifi-lcd/compact_wifi_lcd_gps_amap.cc")
+if(BOARD_TYPE STREQUAL "bread-compact-wifi-lcd" AND EXISTS "${_BREAD_COMPACT_WIFI_LCD_GPS}")
+    list(APPEND BOARD_SOURCES "${_BREAD_COMPACT_WIFI_LCD_GPS}")
+endif()
+if(BOARD_TYPE STREQUAL "bread-compact-wifi-lcd" AND EXISTS "${_BREAD_COMPACT_WIFI_LCD_GPS_AMAP}")
+    list(APPEND BOARD_SOURCES "${_BREAD_COMPACT_WIFI_LCD_GPS_AMAP}")
+endif()
+list(REMOVE_DUPLICATES BOARD_SOURCES)
 list(APPEND SOURCES ${BOARD_SOURCES})
 
 # Select audio processor according to Kconfig

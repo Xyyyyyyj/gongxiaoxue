@@ -160,6 +160,8 @@ void Application::Initialize() {
 
     // Update the status bar immediately to show the network state
     display->UpdateStatusBar(true);
+
+    board.OnApplicationInitialized();
 }
 
 void Application::Run() {
@@ -313,6 +315,8 @@ void Application::HandleActivationDoneEvent() {
     ota_.reset();
     auto& board = Board::GetInstance();
     board.SetPowerSaveLevel(PowerSaveLevel::LOW_POWER);
+
+    board.OnActivationCompleted();
 
     Schedule([this]() {
         // Play the success sound to indicate the device is ready

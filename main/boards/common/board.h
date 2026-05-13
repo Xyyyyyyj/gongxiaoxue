@@ -82,6 +82,12 @@ public:
     virtual void SetPowerSaveLevel(PowerSaveLevel level) = 0;
     virtual std::string GetBoardJson() = 0;
     virtual std::string GetDeviceStatusJson() = 0;
+
+    /** After Application::Initialize() (UI, audio, MCP common/user tools registered). Override for early startup. */
+    virtual void OnApplicationInitialized() {}
+
+    /** After network is up and activation finished (OTA check, protocol ready, device idle). Override for post-connect actions, e.g. McpServer::InvokeTool. */
+    virtual void OnActivationCompleted() {}
 };
 
 #define DECLARE_BOARD(BOARD_CLASS_NAME) \
